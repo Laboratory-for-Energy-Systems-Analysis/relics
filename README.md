@@ -75,6 +75,26 @@ This adds the following indicators to the Brightway project:
 * Resource extr., Zirconium (kg)
 
 
+## Interpreting lithium and spodumene
+
+The [default mapping](relics/data/relics_mapping.yaml) reports **Lithium** in
+kg of lithium and **Spodumene** in kg of spodumene. Each indicator uses a
+factor of 1 for its own elementary resource flow. The lithium indicator
+does not automatically include lithium contained in the spodumene flow.
+
+For an elementary flow expressed as pure spodumene (LiAlSi₂O₆), the lithium
+mass fraction is approximately 6.94 / 186.09 = 0.0373. For example, 1 kg of
+this mineral contains about 37.3 g of lithium. For ore or concentrate, use
+the lithium grade documented for that material. See
+[Hölting et al., equation 1](https://doi.org/10.1016/j.est.2026.126148).
+
+Before estimating total lithium extraction, check where the inventory
+records each resource flow. If a downstream conversion process already
+records lithium from the same spodumene, adding the converted mineral mass
+to the lithium indicator would count that lithium twice. Count each
+extraction once and document any adjustment separately from the default
+RELICS results.
+
 ## Usage
 
 In an open Brightway2 project:
